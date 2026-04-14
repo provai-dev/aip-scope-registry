@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "updated": "2026-04-14T06:25:23Z",
+  "updated": "2026-04-14T06:25:59Z",
   "scopes": {
     "calendar.delete": {
       "uri": "urn:aip:scope:calendar.delete",
