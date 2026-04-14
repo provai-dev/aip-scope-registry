@@ -1,0 +1,21 @@
+{
+  "name": "calendar.delete",
+  "uri": "urn:aip:scope:calendar.delete",
+  "title": "Delete Calendar Events",
+  "description": "Permanently delete calendar events from the user's calendar. Requires real-time revocation verification.",
+  "consent_display": "**Delete** calendar events",
+  "tier": 2,
+  "destructive": true,
+  "category": "calendar",
+  "constraint_schema": null,
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

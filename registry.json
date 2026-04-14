@@ -1,0 +1,711 @@
+{
+  "version": "1",
+  "updated": "2026-04-14T06:25:23Z",
+  "scopes": {
+    "calendar.delete": {
+      "uri": "urn:aip:scope:calendar.delete",
+      "title": "Delete Calendar Events",
+      "description": "Permanently delete calendar events from the user's calendar. Requires real-time revocation verification.",
+      "consent_display": "**Delete** calendar events",
+      "tier": 2,
+      "destructive": true,
+      "category": "calendar",
+      "constraint_schema": null,
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "calendar.read": {
+      "uri": "urn:aip:scope:calendar.read",
+      "title": "Read Calendar",
+      "description": "Read calendar events, schedules, and availability from the user's calendar. Does not permit creating, modifying, or deleting events.",
+      "consent_display": "Read your calendar events",
+      "tier": 1,
+      "destructive": false,
+      "category": "calendar",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict access to these named calendars only."
+          },
+          "max_lookahead_days": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum number of days into the future the agent may read."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "calendar.write": {
+      "uri": "urn:aip:scope:calendar.write",
+      "title": "Create and Modify Calendar Events",
+      "description": "Create new calendar events and modify existing events on the user's behalf. Does not permit deleting events.",
+      "consent_display": "Create and modify calendar events",
+      "tier": 1,
+      "destructive": false,
+      "category": "calendar",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict writes to these named calendars only."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "communicate.sms": {
+      "uri": "urn:aip:scope:communicate.sms",
+      "title": "Send SMS Messages",
+      "description": "Send SMS text messages on the user's behalf. Requires real-time revocation and a 5-minute maximum TTL.",
+      "consent_display": "Send SMS messages on your behalf",
+      "tier": 2,
+      "destructive": true,
+      "category": "communication",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "contact_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict SMS to these phone numbers."
+          },
+          "max_messages_per_hour": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "communicate.telegram": {
+      "uri": "urn:aip:scope:communicate.telegram",
+      "title": "Send Telegram Messages",
+      "description": "Send Telegram messages on the user's behalf. Requires real-time revocation and a 5-minute maximum TTL due to irreversible external communication.",
+      "consent_display": "Send Telegram messages on your behalf",
+      "tier": 2,
+      "destructive": true,
+      "category": "communication",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "contact_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict messaging to these Telegram user IDs or chat IDs."
+          },
+          "max_messages_per_hour": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "communicate.voice": {
+      "uri": "urn:aip:scope:communicate.voice",
+      "title": "Make and Receive Phone Calls",
+      "description": "Initiate and answer phone calls on the user's behalf. Requires real-time revocation, a 5-minute maximum TTL, and additional confirmation. Considered the highest-risk communication scope.",
+      "consent_display": "Make and receive phone calls on your behalf",
+      "tier": 2,
+      "destructive": true,
+      "category": "communication",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "contact_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict calls to these phone numbers."
+          },
+          "outbound_only": {
+            "type": "boolean",
+            "description": "If true, only outbound calls are permitted."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "communicate.whatsapp": {
+      "uri": "urn:aip:scope:communicate.whatsapp",
+      "title": "Send WhatsApp Messages",
+      "description": "Send WhatsApp messages on the user's behalf. Requires real-time revocation and a 5-minute maximum TTL due to irreversible external communication.",
+      "consent_display": "Send WhatsApp messages on your behalf",
+      "tier": 2,
+      "destructive": true,
+      "category": "communication",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "contact_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict messaging to these phone numbers or contact identifiers."
+          },
+          "max_messages_per_hour": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "email.delete": {
+      "uri": "urn:aip:scope:email.delete",
+      "title": "Delete Email",
+      "description": "Permanently delete email messages from the user's mailbox. This action is irreversible and requires an additional confirmation step in the Principal Wallet.",
+      "consent_display": "**Permanently delete** your email messages \u2014 this cannot be undone",
+      "tier": 2,
+      "destructive": true,
+      "category": "email",
+      "constraint_schema": null,
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "email.read": {
+      "uri": "urn:aip:scope:email.read",
+      "title": "Read Email",
+      "description": "Read email messages, threads, and metadata from the user's mailbox. Does not permit sending, modifying, or deleting messages.",
+      "consent_display": "Read your email messages and metadata",
+      "tier": 1,
+      "destructive": false,
+      "category": "email",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "folder_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict access to these mailbox folders only."
+          },
+          "max_messages_per_request": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "email.send": {
+      "uri": "urn:aip:scope:email.send",
+      "title": "Send Email",
+      "description": "Send email messages on the user's behalf. Implies email.write. Each send action is auditable via the agent's Credential Token.",
+      "consent_display": "Send email on your behalf",
+      "tier": 2,
+      "destructive": true,
+      "category": "email",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "max_recipients_per_send": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum number of recipients per message."
+          },
+          "allowed_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict outbound email to these domains."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "email.write": {
+      "uri": "urn:aip:scope:email.write",
+      "title": "Draft Email",
+      "description": "Create and save email drafts in the user's mailbox. Does not permit sending messages.",
+      "consent_display": "Draft email messages on your behalf",
+      "tier": 1,
+      "destructive": false,
+      "category": "email",
+      "constraint_schema": null,
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "filesystem.delete": {
+      "uri": "urn:aip:scope:filesystem.delete",
+      "title": "Delete Files",
+      "description": "Permanently delete files from the user's filesystem. This action is irreversible and requires an additional confirmation step.",
+      "consent_display": "**Permanently delete** files \u2014 this cannot be undone",
+      "tier": 2,
+      "destructive": true,
+      "category": "filesystem",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "allowed_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Explicit list of paths within which deletion is permitted."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "filesystem.execute": {
+      "uri": "urn:aip:scope:filesystem.execute",
+      "title": "Execute Scripts and Commands",
+      "description": "Execute shell commands and scripts on the user's system. HIGH RISK scope \u2014 requires additional confirmation, real-time revocation, and a 5-minute maximum TTL.",
+      "consent_display": "**Execute scripts and commands** on your system \u2014 HIGH RISK",
+      "tier": 2,
+      "destructive": true,
+      "category": "filesystem",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "allowed_commands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict execution to these command names only."
+          },
+          "allowed_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Paths within which execution is permitted."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "filesystem.read": {
+      "uri": "urn:aip:scope:filesystem.read",
+      "title": "Read Files",
+      "description": "Read files and directory listings from allowed paths on the user's filesystem.",
+      "consent_display": "Read files from: [list of allowed paths]",
+      "tier": 1,
+      "destructive": false,
+      "category": "filesystem",
+      "constraint_schema": {
+        "type": "object",
+        "required": [
+          "allowed_paths"
+        ],
+        "properties": {
+          "allowed_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Explicit list of filesystem paths or glob patterns the agent may read."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "filesystem.write": {
+      "uri": "urn:aip:scope:filesystem.write",
+      "title": "Write Files",
+      "description": "Create and overwrite files in allowed paths on the user's filesystem. Requires real-time revocation.",
+      "consent_display": "Write files to: [list of allowed paths]",
+      "tier": 2,
+      "destructive": false,
+      "category": "filesystem",
+      "constraint_schema": {
+        "type": "object",
+        "required": [
+          "allowed_paths"
+        ],
+        "properties": {
+          "allowed_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Explicit list of filesystem paths or glob patterns the agent may write."
+          },
+          "max_file_size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "spawn_agents.create": {
+      "uri": "urn:aip:scope:spawn_agents.create",
+      "title": "Create Child AI Agents",
+      "description": "Create new child AI agents delegated from this agent's principal chain. Child agents inherit an attenuated capability manifest (scope can only narrow, never expand \u2014 Rule D-1). Requires Tier 2 real-time revocation and a 5-minute maximum TTL. The bare 'spawn_agents' scope is retired as of AIP v0.3.",
+      "consent_display": "Create child AI agents on your behalf (up to [max_concurrent] at a time)",
+      "tier": 2,
+      "destructive": true,
+      "category": "delegation",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "max_concurrent": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum number of simultaneously active child agents."
+          },
+          "max_delegation_depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "Maximum delegation depth child agents may further delegate to (default: 1 \u2014 no further spawning)."
+          },
+          "allowed_agent_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict child agents to these AIP agent types."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#47-delegation-rules"
+      ]
+    },
+    "spawn_agents.manage": {
+      "uri": "urn:aip:scope:spawn_agents.manage",
+      "title": "Manage Child AI Agents",
+      "description": "Suspend, resume, update capability manifests, and revoke existing child AI agents that were created under this principal chain. Requires Tier 2 real-time revocation. Complements spawn_agents.create but may be granted independently.",
+      "consent_display": "Manage (suspend, resume, update) your existing child AI agents",
+      "tier": 2,
+      "destructive": true,
+      "category": "delegation",
+      "constraint_schema": null,
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#47-delegation-rules"
+      ]
+    },
+    "transactions": {
+      "uri": "urn:aip:scope:transactions",
+      "title": "Make Financial Transactions",
+      "description": "Initiate financial transactions on the user's behalf. HIGH RISK \u2014 requires additional confirmation, real-time revocation, and a 5-minute maximum TTL. Constraint fields specify per-transaction and daily spending limits.",
+      "consent_display": "**Make financial transactions** up to [max_single_transaction] [currency] each, up to [max_daily_total] [currency] per day",
+      "tier": 2,
+      "destructive": true,
+      "category": "financial",
+      "constraint_schema": {
+        "type": "object",
+        "required": [
+          "max_single_transaction",
+          "currency"
+        ],
+        "properties": {
+          "max_single_transaction": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum value of a single transaction."
+          },
+          "max_daily_total": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum cumulative daily spend."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217 currency code."
+          },
+          "require_confirmation_above": {
+            "type": "number",
+            "minimum": 0,
+            "description": "If set, require explicit user confirmation for transactions above this amount."
+          },
+          "merchant_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict transactions to these merchant identifiers."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "web.browse": {
+      "uri": "urn:aip:scope:web.browse",
+      "title": "Browse the Web",
+      "description": "Fetch and read publicly accessible web content. Does not permit submitting forms, downloading files, or interacting with authenticated sessions.",
+      "consent_display": "Browse public web content",
+      "tier": 1,
+      "destructive": false,
+      "category": "web",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "domain_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict browsing to these domains only."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "web.download": {
+      "uri": "urn:aip:scope:web.download",
+      "title": "Download Files from the Web",
+      "description": "Download files from the web and store them on the user's system or return them to the calling service.",
+      "consent_display": "Download files from the web",
+      "tier": 1,
+      "destructive": false,
+      "category": "web",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "domain_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict downloads to these domains only."
+          },
+          "max_file_size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    },
+    "web.forms_submit": {
+      "uri": "urn:aip:scope:web.forms_submit",
+      "title": "Submit Web Forms",
+      "description": "Submit forms to web services on the user's behalf. Implies web.browse. Requires real-time revocation due to external side effects.",
+      "consent_display": "Submit forms to web services on your behalf",
+      "tier": 2,
+      "destructive": true,
+      "category": "web",
+      "constraint_schema": {
+        "type": "object",
+        "properties": {
+          "domain_allowlist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "If set, restrict form submissions to these domains only."
+          }
+        }
+      },
+      "status": "active",
+      "owner": {
+        "name": "AIP Working Group",
+        "url": "https://github.com/provai-dev/aip-spec",
+        "contact": "aip@provai.dev"
+      },
+      "registered_at": "2026-04-14",
+      "max_ttl_seconds": 300,
+      "references": [
+        "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+      ]
+    }
+  }
+}

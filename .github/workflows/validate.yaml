@@ -1,0 +1,128 @@
+name: Validate Scopes
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-json:
+    name: Validate Scope JSON Files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install jsonschema
+        run: pip install jsonschema
+
+      - name: Validate all scope files against schema
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, sys
+          import jsonschema
+
+          SCHEMA_PATH = "schema/scope.schema.json"
+          SCOPE_DIRS  = ["scopes/core", "scopes/community"]
+
+          with open(SCHEMA_PATH) as f:
+            schema = json.load(f)
+
+          errors = []
+          seen_names = {}
+          seen_uris  = {}
+
+          for scope_dir in SCOPE_DIRS:
+            if not os.path.isdir(scope_dir):
+              continue
+            for fname in sorted(os.listdir(scope_dir)):
+              if not fname.endswith(".json"):
+                continue
+              path = os.path.join(scope_dir, fname)
+
+              # 1. Valid JSON
+              try:
+                with open(path) as f:
+                  data = json.load(f)
+              except json.JSONDecodeError as e:
+                errors.append(f"{path}: invalid JSON — {e}")
+                continue
+
+              # 2. Schema validation
+              try:
+                jsonschema.validate(data, schema)
+              except jsonschema.ValidationError as e:
+                errors.append(f"{path}: schema error — {e.message}")
+                continue
+
+              name = data["name"]
+              uri  = data["uri"]
+
+              # 3. File name matches scope name
+              expected_fname = name + ".json"
+              if fname != expected_fname:
+                errors.append(f"{path}: filename must be '{expected_fname}' to match scope name '{name}'")
+
+              # 4. URI matches name convention
+              expected_uri = f"urn:aip:scope:{name}"
+              if uri != expected_uri:
+                errors.append(f"{path}: uri must be '{expected_uri}', got '{uri}'")
+
+              # 5. Unique name
+              if name in seen_names:
+                errors.append(f"{path}: duplicate scope name '{name}' (also in {seen_names[name]})")
+              else:
+                seen_names[name] = path
+
+              # 6. Unique URI
+              if uri in seen_uris:
+                errors.append(f"{path}: duplicate uri '{uri}' (also in {seen_uris[uri]})")
+              else:
+                seen_uris[uri] = path
+
+              # 7. deprecated_by required when deprecated/retired
+              if data.get("status") in ("deprecated", "retired") and not data.get("deprecated_by"):
+                errors.append(f"{path}: status='{data['status']}' requires 'deprecated_by' field")
+
+              print(f"  ✅ {path}")
+
+          if errors:
+            print()
+            for e in errors:
+              print(f"❌ {e}")
+            sys.exit(1)
+
+          print(f"\n✅ All {len(seen_names)} scope files valid")
+          PYEOF
+
+  check-registry-up-to-date:
+    name: Check registry.json Is Up To Date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate and diff
+        run: |
+          cp registry.json registry.json.bak
+          python3 scripts/build_registry.py
+          # Compare ignoring the "updated" timestamp field
+          python3 - <<'PYEOF'
+          import json, sys
+
+          with open("registry.json.bak") as f:
+            old = json.load(f)
+          with open("registry.json") as f:
+            new = json.load(f)
+
+          # Remove volatile timestamp before comparing
+          old.pop("updated", None)
+          new.pop("updated", None)
+
+          if old != new:
+            print("❌ registry.json is out of date.")
+            print("   Run `python3 scripts/build_registry.py` and commit the result.")
+            sys.exit(1)
+
+          print("✅ registry.json is up to date")
+          PYEOF

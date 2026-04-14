@@ -1,0 +1,36 @@
+{
+  "name": "filesystem.execute",
+  "uri": "urn:aip:scope:filesystem.execute",
+  "title": "Execute Scripts and Commands",
+  "description": "Execute shell commands and scripts on the user's system. HIGH RISK scope — requires additional confirmation, real-time revocation, and a 5-minute maximum TTL.",
+  "consent_display": "**Execute scripts and commands** on your system — HIGH RISK",
+  "tier": 2,
+  "destructive": true,
+  "category": "filesystem",
+  "max_ttl_seconds": 300,
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "allowed_commands": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict execution to these command names only."
+      },
+      "allowed_paths": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Paths within which execution is permitted."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

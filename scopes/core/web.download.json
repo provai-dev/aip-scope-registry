@@ -1,0 +1,34 @@
+{
+  "name": "web.download",
+  "uri": "urn:aip:scope:web.download",
+  "title": "Download Files from the Web",
+  "description": "Download files from the web and store them on the user's system or return them to the calling service.",
+  "consent_display": "Download files from the web",
+  "tier": 1,
+  "destructive": false,
+  "category": "web",
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "domain_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict downloads to these domains only."
+      },
+      "max_file_size_bytes": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

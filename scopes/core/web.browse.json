@@ -1,0 +1,30 @@
+{
+  "name": "web.browse",
+  "uri": "urn:aip:scope:web.browse",
+  "title": "Browse the Web",
+  "description": "Fetch and read publicly accessible web content. Does not permit submitting forms, downloading files, or interacting with authenticated sessions.",
+  "consent_display": "Browse public web content",
+  "tier": 1,
+  "destructive": false,
+  "category": "web",
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "domain_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict browsing to these domains only."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

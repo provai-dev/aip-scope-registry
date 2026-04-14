@@ -1,0 +1,30 @@
+{
+  "name": "filesystem.delete",
+  "uri": "urn:aip:scope:filesystem.delete",
+  "title": "Delete Files",
+  "description": "Permanently delete files from the user's filesystem. This action is irreversible and requires an additional confirmation step.",
+  "consent_display": "**Permanently delete** files — this cannot be undone",
+  "tier": 2,
+  "destructive": true,
+  "category": "filesystem",
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "allowed_paths": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Explicit list of paths within which deletion is permitted."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

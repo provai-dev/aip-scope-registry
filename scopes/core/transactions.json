@@ -1,0 +1,52 @@
+{
+  "name": "transactions",
+  "uri": "urn:aip:scope:transactions",
+  "title": "Make Financial Transactions",
+  "description": "Initiate financial transactions on the user's behalf. HIGH RISK — requires additional confirmation, real-time revocation, and a 5-minute maximum TTL. Constraint fields specify per-transaction and daily spending limits.",
+  "consent_display": "**Make financial transactions** up to [max_single_transaction] [currency] each, up to [max_daily_total] [currency] per day",
+  "tier": 2,
+  "destructive": true,
+  "category": "financial",
+  "max_ttl_seconds": 300,
+  "constraint_schema": {
+    "type": "object",
+    "required": ["max_single_transaction", "currency"],
+    "properties": {
+      "max_single_transaction": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Maximum value of a single transaction."
+      },
+      "max_daily_total": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Maximum cumulative daily spend."
+      },
+      "currency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$",
+        "description": "ISO 4217 currency code."
+      },
+      "require_confirmation_above": {
+        "type": "number",
+        "minimum": 0,
+        "description": "If set, require explicit user confirmation for transactions above this amount."
+      },
+      "merchant_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict transactions to these merchant identifiers."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

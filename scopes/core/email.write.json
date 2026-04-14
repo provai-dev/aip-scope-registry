@@ -1,0 +1,21 @@
+{
+  "name": "email.write",
+  "uri": "urn:aip:scope:email.write",
+  "title": "Draft Email",
+  "description": "Create and save email drafts in the user's mailbox. Does not permit sending messages.",
+  "consent_display": "Draft email messages on your behalf",
+  "tier": 1,
+  "destructive": false,
+  "category": "email",
+  "constraint_schema": null,
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

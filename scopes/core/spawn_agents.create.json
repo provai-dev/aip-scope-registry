@@ -1,0 +1,42 @@
+{
+  "name": "spawn_agents.create",
+  "uri": "urn:aip:scope:spawn_agents.create",
+  "title": "Create Child AI Agents",
+  "description": "Create new child AI agents delegated from this agent's principal chain. Child agents inherit an attenuated capability manifest (scope can only narrow, never expand — Rule D-1). Requires Tier 2 real-time revocation and a 5-minute maximum TTL. The bare 'spawn_agents' scope is retired as of AIP v0.3.",
+  "consent_display": "Create child AI agents on your behalf (up to [max_concurrent] at a time)",
+  "tier": 2,
+  "destructive": true,
+  "category": "delegation",
+  "max_ttl_seconds": 300,
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "max_concurrent": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum number of simultaneously active child agents."
+      },
+      "max_delegation_depth": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3,
+        "description": "Maximum delegation depth child agents may further delegate to (default: 1 — no further spawning)."
+      },
+      "allowed_agent_types": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict child agents to these AIP agent types."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#47-delegation-rules"
+  ]
+}

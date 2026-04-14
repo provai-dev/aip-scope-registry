@@ -1,0 +1,104 @@
+name: New Scope Proposal
+description: Propose a new community scope for the AIP Scope Registry
+title: "[SCOPE] <name> — <one-line description>"
+labels: ["scope-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening this issue, check that no existing scope covers your use case.
+        See [registry.json](../../blob/main/registry.json) for all registered scopes.
+
+  - type: input
+    id: scope_name
+    attributes:
+      label: Proposed scope name
+      description: "Short canonical name following dot-notation convention, e.g., `github.issues_read`"
+      placeholder: "vendor.action"
+    validations:
+      required: true
+
+  - type: input
+    id: scope_uri
+    attributes:
+      label: Full URN
+      description: "Must be `urn:aip:scope:<name>`"
+      placeholder: "urn:aip:scope:vendor.action"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What does this scope allow?
+      description: "Describe precisely what an agent can do with this scope granted."
+    validations:
+      required: true
+
+  - type: textarea
+    id: consent_display
+    attributes:
+      label: Consent display string
+      description: "User-facing text shown in Principal Wallets. Use **bold** for destructive actions."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Minimum tier
+      options:
+        - "1 — Bounded-staleness (15-minute CRL)"
+        - "2 — Real-time revocation required"
+        - "3 — Enterprise / regulated"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: destructive
+    attributes:
+      label: Is this scope destructive?
+      description: "Destructive scopes trigger an additional confirmation step."
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Scope-specific constraints (optional)
+      description: "Describe any constraint fields (e.g., max limits, allowlists). Will become constraint_schema."
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation / use case
+      description: "What tool, service, or workflow needs this scope?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security considerations
+      description: "What could go wrong if this scope is over-granted? Who is the blast radius?"
+    validations:
+      required: true
+
+  - type: input
+    id: owner_name
+    attributes:
+      label: Owner / organization
+      placeholder: "Acme Corp"
+    validations:
+      required: true
+
+  - type: input
+    id: owner_contact
+    attributes:
+      label: Contact email or GitHub handle
+      placeholder: "@acme-bot or aip@acme.com"
+    validations:
+      required: true

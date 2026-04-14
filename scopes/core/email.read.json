@@ -1,0 +1,34 @@
+{
+  "name": "email.read",
+  "uri": "urn:aip:scope:email.read",
+  "title": "Read Email",
+  "description": "Read email messages, threads, and metadata from the user's mailbox. Does not permit sending, modifying, or deleting messages.",
+  "consent_display": "Read your email messages and metadata",
+  "tier": 1,
+  "destructive": false,
+  "category": "email",
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "folder_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict access to these mailbox folders only."
+      },
+      "max_messages_per_request": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

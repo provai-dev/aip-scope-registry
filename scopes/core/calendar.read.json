@@ -1,0 +1,35 @@
+{
+  "name": "calendar.read",
+  "uri": "urn:aip:scope:calendar.read",
+  "title": "Read Calendar",
+  "description": "Read calendar events, schedules, and availability from the user's calendar. Does not permit creating, modifying, or deleting events.",
+  "consent_display": "Read your calendar events",
+  "tier": 1,
+  "destructive": false,
+  "category": "calendar",
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "calendar_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict access to these named calendars only."
+      },
+      "max_lookahead_days": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum number of days into the future the agent may read."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

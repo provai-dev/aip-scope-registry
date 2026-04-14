@@ -1,0 +1,21 @@
+{
+  "name": "email.delete",
+  "uri": "urn:aip:scope:email.delete",
+  "title": "Delete Email",
+  "description": "Permanently delete email messages from the user's mailbox. This action is irreversible and requires an additional confirmation step in the Principal Wallet.",
+  "consent_display": "**Permanently delete** your email messages — this cannot be undone",
+  "tier": 2,
+  "destructive": true,
+  "category": "email",
+  "constraint_schema": null,
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

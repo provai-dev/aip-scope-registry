@@ -1,0 +1,30 @@
+{
+  "name": "calendar.write",
+  "uri": "urn:aip:scope:calendar.write",
+  "title": "Create and Modify Calendar Events",
+  "description": "Create new calendar events and modify existing events on the user's behalf. Does not permit deleting events.",
+  "consent_display": "Create and modify calendar events",
+  "tier": 1,
+  "destructive": false,
+  "category": "calendar",
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "calendar_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict writes to these named calendars only."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

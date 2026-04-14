@@ -1,0 +1,22 @@
+{
+  "name": "spawn_agents.manage",
+  "uri": "urn:aip:scope:spawn_agents.manage",
+  "title": "Manage Child AI Agents",
+  "description": "Suspend, resume, update capability manifests, and revoke existing child AI agents that were created under this principal chain. Requires Tier 2 real-time revocation. Complements spawn_agents.create but may be granted independently.",
+  "consent_display": "Manage (suspend, resume, update) your existing child AI agents",
+  "tier": 2,
+  "destructive": true,
+  "category": "delegation",
+  "max_ttl_seconds": 300,
+  "constraint_schema": null,
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#47-delegation-rules"
+  ]
+}

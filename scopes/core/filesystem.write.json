@@ -1,0 +1,36 @@
+{
+  "name": "filesystem.write",
+  "uri": "urn:aip:scope:filesystem.write",
+  "title": "Write Files",
+  "description": "Create and overwrite files in allowed paths on the user's filesystem. Requires real-time revocation.",
+  "consent_display": "Write files to: [list of allowed paths]",
+  "tier": 2,
+  "destructive": false,
+  "category": "filesystem",
+  "constraint_schema": {
+    "type": "object",
+    "required": ["allowed_paths"],
+    "properties": {
+      "allowed_paths": {
+        "type": "array",
+        "items": { "type": "string" },
+        "minItems": 1,
+        "description": "Explicit list of filesystem paths or glob patterns the agent may write."
+      },
+      "max_file_size_bytes": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

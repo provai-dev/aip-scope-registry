@@ -1,0 +1,35 @@
+{
+  "name": "communicate.whatsapp",
+  "uri": "urn:aip:scope:communicate.whatsapp",
+  "title": "Send WhatsApp Messages",
+  "description": "Send WhatsApp messages on the user's behalf. Requires real-time revocation and a 5-minute maximum TTL due to irreversible external communication.",
+  "consent_display": "Send WhatsApp messages on your behalf",
+  "tier": 2,
+  "destructive": true,
+  "category": "communication",
+  "max_ttl_seconds": 300,
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "contact_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict messaging to these phone numbers or contact identifiers."
+      },
+      "max_messages_per_hour": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "communicate.voice",
+  "uri": "urn:aip:scope:communicate.voice",
+  "title": "Make and Receive Phone Calls",
+  "description": "Initiate and answer phone calls on the user's behalf. Requires real-time revocation, a 5-minute maximum TTL, and additional confirmation. Considered the highest-risk communication scope.",
+  "consent_display": "Make and receive phone calls on your behalf",
+  "tier": 2,
+  "destructive": true,
+  "category": "communication",
+  "max_ttl_seconds": 300,
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "contact_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict calls to these phone numbers."
+      },
+      "outbound_only": {
+        "type": "boolean",
+        "description": "If true, only outbound calls are permitted."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

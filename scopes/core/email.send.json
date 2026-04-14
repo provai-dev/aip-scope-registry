@@ -1,0 +1,36 @@
+{
+  "name": "email.send",
+  "uri": "urn:aip:scope:email.send",
+  "title": "Send Email",
+  "description": "Send email messages on the user's behalf. Implies email.write. Each send action is auditable via the agent's Credential Token.",
+  "consent_display": "Send email on your behalf",
+  "tier": 2,
+  "destructive": true,
+  "category": "email",
+  "max_ttl_seconds": 300,
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "max_recipients_per_send": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum number of recipients per message."
+      },
+      "allowed_domains": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict outbound email to these domains."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

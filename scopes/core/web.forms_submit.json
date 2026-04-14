@@ -1,0 +1,31 @@
+{
+  "name": "web.forms_submit",
+  "uri": "urn:aip:scope:web.forms_submit",
+  "title": "Submit Web Forms",
+  "description": "Submit forms to web services on the user's behalf. Implies web.browse. Requires real-time revocation due to external side effects.",
+  "consent_display": "Submit forms to web services on your behalf",
+  "tier": 2,
+  "destructive": true,
+  "category": "web",
+  "max_ttl_seconds": 300,
+  "constraint_schema": {
+    "type": "object",
+    "properties": {
+      "domain_allowlist": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "If set, restrict form submissions to these domains only."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}

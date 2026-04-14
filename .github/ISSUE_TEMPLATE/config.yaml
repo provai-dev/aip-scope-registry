@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: AIP Specification
+    url: https://github.com/provai-dev/aip-spec
+    about: Read the AIP spec before proposing a scope
+  - name: AIP Discussion
+    url: https://github.com/provai-dev/aip-spec/discussions
+    about: General AIP questions and design discussion

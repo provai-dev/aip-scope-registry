@@ -1,0 +1,47 @@
+name: Build Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scopes/**'
+      - 'scripts/build_registry.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    name: Rebuild registry.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build registry.json
+        run: python3 scripts/build_registry.py
+
+      - name: Commit and PR if changed
+        run: |
+          if [ -z "$(git status --porcelain registry.json)" ]; then
+            echo "✅ registry.json already up to date"
+            exit 0
+          fi
+
+          git config user.name  "aip-scope-bot"
+          git config user.email "actions@github.com"
+
+          branch="bot/update-registry-$(date +%Y%m%d-%H%M%S)"
+          git checkout -b "$branch"
+          git add registry.json
+          git commit -m "[CI] Rebuild registry.json"
+          git push origin "$branch"
+
+          gh pr create \
+            --title "[CI] Rebuild registry.json" \
+            --body "Automated registry rebuild after scope changes merged to main." \
+            --base main \
+            --head "$branch"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

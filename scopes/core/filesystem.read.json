@@ -1,0 +1,32 @@
+{
+  "name": "filesystem.read",
+  "uri": "urn:aip:scope:filesystem.read",
+  "title": "Read Files",
+  "description": "Read files and directory listings from allowed paths on the user's filesystem.",
+  "consent_display": "Read files from: [list of allowed paths]",
+  "tier": 1,
+  "destructive": false,
+  "category": "filesystem",
+  "constraint_schema": {
+    "type": "object",
+    "required": ["allowed_paths"],
+    "properties": {
+      "allowed_paths": {
+        "type": "array",
+        "items": { "type": "string" },
+        "minItems": 1,
+        "description": "Explicit list of filesystem paths or glob patterns the agent may read."
+      }
+    }
+  },
+  "status": "active",
+  "owner": {
+    "name": "AIP Working Group",
+    "url": "https://github.com/provai-dev/aip-spec",
+    "contact": "aip@provai.dev"
+  },
+  "registered_at": "2026-04-14",
+  "references": [
+    "https://github.com/provai-dev/aip-spec/blob/main/spec/v0.3/aip-spec.md#452-capability-manifest-schema"
+  ]
+}
